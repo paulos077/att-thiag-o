@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Calculador de Notas Escolares</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #e8f0fe; padding: 2rem; max-width: 400px; margin: auto; }
+  label, input, button { display: block; width: 100%; margin-bottom: 1rem; }
+  input[type="number"] { padding: 0.5rem; font-size: 1rem; }
+  button { background: #007bff; color: white; border: none; padding: 0.7rem; font-size: 1rem; border-radius: 4px; cursor: pointer; }
+  button:hover { background: #0056b3; }
+  .resultado { font-weight: bold; padding: 1rem; border-radius: 5px; margin-top: 1rem; }
+  .aprovado { background-color: #d4edda; color: #155724; }
+  .reprovado { background-color: #f8d7da; color: #721c24; }
+  .incompleto { background-color: #fff3cd; color: #856404; }
+</style>
+</head>
+<body>
+
+<h2>Calculador de Notas Escolares</h2>
+
+<label for="nota1">Nota 1</label>
+<input type="number" id="nota1" min="0" max="10" step="0.1" placeholder="Digite a primeira nota" />
+
+<label for="nota2">Nota 2</label>
+<input type="number" id="nota2" min="0" max="10" step="0.1" placeholder="Digite a segunda nota" />
+
+<label for="nota3">Nota 3</label>
+<input type="number" id="nota3" min="0" max="10" step="0.1" placeholder="Digite a terceira nota" />
+
+<label for="notaMinima">Nota mínima para aprovação</label>
+<input type="number" id="notaMinima" min="0" max="10" step="0.1" value="6" />
+
+<button onclick="calcularMedia()">Calcular Média e Status</button>
+
+<div id="resultado" class="resultado"></div>
+
+<script>
+function calcularMedia(){
+  const n1 = parseFloat(document.getElementById('nota1').value);
+  const n2 = parseFloat(document.getElementById('nota2').value);
+  const n3 = parseFloat(document.getElementById('nota3').value);
+  const notaMinima = parseFloat(document.getElementById('notaMinima').value);
+  
+  const notas = [n1, n2, n3];
+  
+  if (notas.some(n => isNaN(n))) {
+    mostraResultado('Por favor, insira todas as notas.', 'incompleto');
+    return;
+  }
+  
+  const soma = notas.reduce((a, b) => a + b, 0);
+  const media = soma / notas.length;
+  
+  let status = '';
+  let classe = '';
+  
+  // Alteração: soma total deve ser igual ou maior que notaMinima para aprovação
+  if(soma >= notaMinima) {
+    status = 'Aprovado';
+    classe = 'aprovado';
+  } else {
+    status = 'Reprovado';
+    classe = 'reprovado';
+  }
+  
+  const mensagem = `Soma: ${soma.toFixed(2)}<br>Média: ${media.toFixed(2)}<br>Status: ${status}`;
+  mostraResultado(mensagem, classe);
+}
+
+function mostraResultado(msg, classe) {
+  const div = document.getElementById('resultado');
+  div.innerHTML = msg;
+  div.className = 'resultado ' + classe;
+}
+</script>
+
+</body>
+</html>
